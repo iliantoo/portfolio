@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Admin</div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="profile" aria-selected="true">Profil</button>
+      <button role="tab" data-tab="projects" aria-selected="false">Projets</button>
+      <button role="tab" data-tab="skills" aria-selected="false">Compétences</button>
+      <button role="tab" data-tab="github" aria-selected="false">Import GitHub</button>
+    </nav>
+    <div class="topbar-actions">
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+      <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">Voir le site</a>
+      <button id="save" class="btn btn-blood" type="button" disabled>Enregistrer</button>
+      <form method="post" action="/admin/logout"><button class="btn btn-ghost" type="submit">Quitter</button></form>
+    </div>
+  </header>
+
+  <main class="panel-wrap">
+    <section id="tab-profile" class="panel" role="tabpanel"></section>
+    <section id="tab-projects" class="panel" role="tabpanel" hidden></section>
+    <section id="tab-skills" class="panel" role="tabpanel" hidden></section>
+    <section id="tab-github" class="panel" role="tabpanel" hidden></section>
+  </main>
+
+  <script src="/static/js/admin.js" defer></script>
+</body>
+</html>

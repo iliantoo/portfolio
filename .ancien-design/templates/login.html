@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Connexion</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="login-body">
+  <main class="login">
+    <h1>Admin</h1>
+    <p class="muted">Accès réservé.</p>
+    <form method="post" action="/admin/login">
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      {% if error %}<p class="error" role="alert">Mot de passe incorrect.</p>{% endif %}
+      <button class="btn btn-blood" type="submit">Entrer</button>
+    </form>
+    <a class="back" href="/">&larr; Retour au portfolio</a>
+  </main>
+</body>
+</html>

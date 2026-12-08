@@ -1,0 +1,15 @@
+{
+  "puissance-4": {
+    "dir": "~/Power_4",
+    "build": ["go", "build", "-o", "{bin}", "server.go"],
+    "run": ["{bin}"],
+    "port": 8080
+  },
+  "groupie-tracker-headphones": {
+    "dir": "~/groupie-tracker-headphones",
+    "build": ["go", "build", "-o", "{bin}", "."],
+    "run": ["{bin}"],
+    "port": 8081,
+    "env": { "SERVER_PORT": "8081" }
+  }
+}

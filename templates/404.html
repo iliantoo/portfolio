@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable — {{ profile.name }}{% endblock %}
+{% block body_class %}page-404{% endblock %}
+{% block content %}
+<section class="notfound">
+  <p class="notfound-code">404</p>
+  <h1>CETTE PORTE EST FERMÉE</h1>
+  <p>Ce projet n'existe pas, ou il a été déplacé.</p>
+  <div class="do-actions"><a class="btn-p3 btn-red" href="/" data-esc><span>◀ MENU</span></a></div>
+</section>
+{% endblock %}

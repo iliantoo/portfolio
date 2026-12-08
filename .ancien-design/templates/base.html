@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} — Portfolio{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ profile.title }} — {{ profile.school }}. {{ profile.tagline }}{% endblock %}">
+  <meta name="theme-color" content="#050b1f">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"><span class="shard s1"></span><span class="shard s2"></span><span class="shard s3"></span></div>
+
+  <header class="nav">
+    <a class="logo" href="/" aria-label="Accueil — {{ profile.name }}">{{ profile.name | initials }}</a>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Navigation principale">
+      <ul>
+        <li style="--i:0"><a href="/#projets">Projets</a></li>
+        <li style="--i:1"><a href="/#a-propos">À propos</a></li>
+        <li style="--i:2"><a href="/#competences">Compétences</a></li>
+        <li style="--i:3"><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>&copy; {{ year }} {{ profile.name }}</p>
+    <p class="footer-sub">{{ profile.school }}</p>
+  </footer>
+
+  <script src="/static/js/site.js" defer></script>
+</body>
+</html>

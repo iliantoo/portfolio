@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — {{ profile.name }}{% endblock %}
+{% block description %}{{ project.summary or project.title }}{% endblock %}
+{% block body_class %}page-project{% endblock %}
+
+{% block content %}
+<article class="fiche">
+  <header class="screen-title"><span class="st-num">{{ position | pad2 }}</span><h2>DOSSIER</h2><span class="st-count">{{ position | pad2 }} / {{ total | pad2 }}</span></header>
+
+  <div class="fiche-grid">
+    <div class="fiche-main">
+      <p class="do-meta">{% if project.year %}{{ project.year }}{% endif %}{% if project.featured %} · À LA UNE{% endif %}</p>
+      <h1 class="do-title">{{ project.title }}</h1>
+      {% if project.summary %}<p class="do-summary">{{ project.summary }}</p>{% endif %}
+
+      <div class="dialog dialog-flat">
+        <span class="dialog-name">À propos du projet</span>
+        <div class="dialog-body">
+          {% set paras = project.description | paragraphs %}
+          {% if paras %}{% for para in paras %}<p>{{ para }}</p>{% endfor %}
+          {% else %}<p>{{ project.summary or "Description à venir." }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="do-actions">
+        {% if launchable %}<a class="btn-p3 btn-red" href="/jouer/{{ project.id | urlencode }}"><span>▶ LANCER LE PROJET</span></a>{% endif %}
+        {% if project.demo_url %}<a class="btn-p3{% if not launchable %} btn-red{% endif %}" href="{{ project.demo_url }}" target="_blank" rel="noopener"><span>DÉMO ↗</span></a>{% endif %}
+        {% if project.repo_url %}<a class="btn-p3 btn-ghost" href="{{ project.repo_url }}" target="_blank" rel="noopener"><span>CODE ↗</span></a>{% endif %}
+      </div>
+    </div>
+
+    <aside class="fiche-side">
+      <div class="fiche-media">
+        {% if project.image %}<img src="{{ project.image }}" alt="Aperçu du projet {{ project.title }}">
+        {% else %}<span aria-hidden="true">{{ project.title | initials }}</span>{% endif %}
+      </div>
+      {% if project.tags %}
+      <h3 class="side-h">TECHNOLOGIES</h3>
+      <ul class="do-tags">{% for t in project.tags %}<li style="--i:{{ loop.index0 }}">{{ t }}</li>{% endfor %}</ul>
+      {% endif %}
+    </aside>
+  </div>
+
+  <nav class="fiche-nav" aria-label="Autres projets">
+    {% if prev %}<a class="btn-p3 btn-ghost" href="/projets/{{ prev.id | urlencode }}" data-key="ArrowLeft"><span>◀ {{ prev.title }}</span></a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="btn-p3 btn-ghost" href="/projets/{{ next.id | urlencode }}" data-key="ArrowRight"><span>{{ next.title }} ▶</span></a>{% endif %}
+  </nav>
+
+  <div class="hints"><span><kbd>←→</kbd> DOSSIERS</span><span><kbd>ÉCHAP</kbd> RETOUR</span></div>
+  <a class="back" href="/#projets" data-esc>◀ PROJETS</a>
+</article>
+{% endblock %}

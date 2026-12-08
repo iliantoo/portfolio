@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — lancement{% endblock %}
+{% block body_class %}page-play{% endblock %}
+
+{% block content %}
+<section class="play" data-id="{{ project.id }}">
+  <div class="loading">
+    <p class="loading-kicker">LANCEMENT DU PROJET</p>
+    <h1 class="loading-title">{{ project.title }}</h1>
+    <div class="loading-bar"><span></span></div>
+    <p class="loading-state" role="status">Connexion…</p>
+    <pre class="loading-error" hidden></pre>
+    <div class="do-actions loading-actions" hidden>
+      <button class="btn-p3 btn-red" type="button" data-retry><span>RÉESSAYER</span></button>
+      <a class="btn-p3 btn-ghost" href="/#projets"><span>◀ PROJETS</span></a>
+    </div>
+    <p class="loading-big" aria-hidden="true">NOW LOADING</p>
+  </div>
+
+  <div class="player" hidden>
+    <header class="player-bar">
+      <a class="btn-p3 btn-ghost" href="/#projets" data-esc><span>◀ RETOUR</span></a>
+      <strong>{{ project.title }}</strong>
+      <a class="btn-p3" href="#" target="_blank" rel="noopener" data-newtab><span>NOUVEL ONGLET ↗</span></a>
+    </header>
+    <iframe title="{{ project.title }}" allow="autoplay; clipboard-write"></iframe>
+  </div>
+</section>
+{% endblock %}

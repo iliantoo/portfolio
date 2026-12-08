@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+{% from "macros.html" import heading %}
+<!-- ═════════ ACCUEIL ═════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag"><span>B2 · IA &amp; Data</span>{% if profile.location %}<span>{{ profile.location }}</span>{% endif %}</p>
+    <h1 class="hero-name">
+      {% for part in profile.name | words %}<span class="line" style="--i: {{ loop.index0 }}">{{ part }}</span>{% endfor %}
+    </h1>
+    <p class="hero-role">
+      <span class="role-prefix">Étudiant en</span>
+      <span class="role-text" data-roles='["Intelligence Artificielle", "Data Science", "Machine Learning", "Développement web"]'>Intelligence Artificielle</span><span class="caret" aria-hidden="true"></span>
+    </p>
+    <p class="hero-school">{{ profile.school }}</p>
+    {% if profile.tagline %}<p class="hero-tagline">{{ profile.tagline }}</p>{% endif %}
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projets"><span>Voir les projets</span></a>
+      {% if profile.github %}<a class="btn btn-outline" href="{{ profile.github }}" target="_blank" rel="noopener"><span>GitHub</span></a>{% endif %}
+    </div>
+
+    <dl class="hero-stats">
+      <div><dt>Projets</dt><dd data-count="{{ projects | length }}">{{ projects | length }}</dd></div>
+      <div><dt>Domaines</dt><dd data-count="{{ skills | length }}">{{ skills | length }}</dd></div>
+      <div><dt>Année</dt><dd>B2</dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <canvas id="network"></canvas>
+    <span class="hv-label hv-tl">input_layer</span>
+    <span class="hv-label hv-br">output · prediction</span>
+  </div>
+
+  {% if projects and projects[0].featured %}
+  {% set f = projects[0] %}
+  <a class="hero-feature" href="/projets/{{ f.id | urlencode }}">
+    <small>Projet à la une</small>
+    <strong>{{ f.title }}</strong>
+    <span>Découvrir <span aria-hidden="true">→</span></span>
+  </a>
+  {% endif %}
+
+  <a class="scroll-cue" href="#projets" aria-label="Aller aux projets"><span></span></a>
+</section>
+
+<!-- ═════════ BANDEAU TECHNOLOGIES ═════════ -->
+{% if skills %}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}
+      {% for g in skills %}{% for s in g["items"] %}<span>{{ s }}</span>{% endfor %}{% endfor %}
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ═════════ PROJETS ═════════ -->
+<section id="projets" class="section">
+  {{ heading("01", "Sélection de travaux", "Projets") }}
+
+  {% if projects %}
+  <div class="grid">
+    {% for p in projects %}
+    <article class="card{% if p.featured %} card-featured{% endif %} reveal">
+      <a class="card-link" href="/projets/{{ p.id | urlencode }}" aria-label="Ouvrir le projet {{ p.title }}"></a>
+      <div class="card-media">
+        {% if p.image %}
+          <img src="{{ p.image }}" alt="" loading="lazy">
+        {% else %}
+          <div class="placeholder placeholder-tech" aria-hidden="true">
+            <svg class="ph-net" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+              <g stroke="currentColor" stroke-width=".6" fill="none">
+                <path d="M30 40L120 90L210 50L300 110L380 60M120 90L160 170L260 190L300 110M210 50L260 190M30 40L60 150L160 170"/>
+              </g>
+              <g fill="currentColor">
+                <circle cx="30" cy="40" r="2.5"/><circle cx="120" cy="90" r="3.5"/><circle cx="210" cy="50" r="2.5"/>
+                <circle cx="300" cy="110" r="4"/><circle cx="380" cy="60" r="2.5"/><circle cx="160" cy="170" r="2.5"/>
+                <circle cx="260" cy="190" r="3"/><circle cx="60" cy="150" r="2"/>
+              </g>
+            </svg>
+            <span>{{ p.tags[0] if p.tags else (p.title | initials) }}</span>
+          </div>
+        {% endif %}
+        <span class="card-index" aria-hidden="true">{{ loop.index | pad2 }}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          {% if p.featured %}<span class="badge">À la une</span>{% endif %}
+          {% if p.year %}<span class="year">{{ p.year }}</span>{% endif %}
+        </div>
+        <h3>{{ p.title }}</h3>
+        {% if p.summary %}<p class="summary">{{ p.summary }}</p>{% endif %}
+        {% if p.tags %}
+        <ul class="tags" aria-label="Technologies">
+          {% for t in p.tags %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <div class="card-foot">
+          <span class="card-open">Voir le projet <span aria-hidden="true">→</span></span>
+          <span class="card-ext">
+            {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener">Code</a>{% endif %}
+            {% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener">Démo</a>{% endif %}
+          </span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Les projets arrivent bientôt.</p>
+  {% endif %}
+</section>
+
+<!-- ═════════ À PROPOS ═════════ -->
+<section id="a-propos" class="section">
+  {{ heading("02", "Parcours", "À propos") }}
+  <div class="about">
+    <figure class="portrait reveal">
+      <div class="portrait-frame">
+        {% if profile.avatar %}
+          <img src="{{ profile.avatar }}" alt="Portrait de {{ profile.name }}">
+        {% else %}
+          <div class="placeholder" aria-hidden="true"><span>{{ profile.name | initials }}</span></div>
+        {% endif %}
+      </div>
+      <figcaption><strong>{{ profile.name }}</strong><span>{{ profile.school }}</span></figcaption>
+    </figure>
+    <div class="about-text">
+      {% for para in profile.about | paragraphs %}
+        <p class="reveal{% if loop.first %} lead{% endif %}">{{ para }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ COMPÉTENCES ═════════ -->
+{% if skills %}
+<section id="competences" class="section">
+  {{ heading("03", "Technologies", "Compétences") }}
+  <div class="skills">
+    {% for g in skills %}
+    <div class="skill-group reveal">
+      <h3>{{ g.name }}</h3>
+      <ul>{% for s in g["items"] %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ═════════ CONTACT ═════════ -->
+<section id="contact" class="section section-contact">
+  {{ heading("04", "Travaillons ensemble", "Contact") }}
+  <div class="contact-box reveal">
+    <p class="contact-lead">Un stage, une alternance ou un projet&nbsp;? Écris-moi.</p>
+    <div class="contact-links">
+      {% if profile.email %}<a class="btn btn-primary" href="mailto:{{ profile.email }}"><span>{{ profile.email }}</span></a>{% endif %}
+      {% if profile.github %}<a class="btn btn-outline" href="{{ profile.github }}" target="_blank" rel="noopener"><span>GitHub</span></a>{% endif %}
+      {% if profile.linkedin %}<a class="btn btn-outline" href="{{ profile.linkedin }}" target="_blank" rel="noopener"><span>LinkedIn</span></a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — {{ profile.name }}{% endblock %}
+{% block description %}{{ project.summary or project.title }}{% endblock %}
+{% block body_class %}page-project{% endblock %}
+
+{% block content %}
+<article class="project">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <a href="/#projets">← Tous les projets</a>
+  </nav>
+
+  <header class="project-head">
+    <p class="project-kicker">
+      <span class="badge-num">{{ position | pad2 }} / {{ total | pad2 }}</span>
+      {% if project.year %}<span>{{ project.year }}</span>{% endif %}
+      {% if project.featured %}<span class="badge">À la une</span>{% endif %}
+    </p>
+    <h1>{{ project.title }}</h1>
+    {% if project.summary %}<p class="project-summary">{{ project.summary }}</p>{% endif %}
+
+    <div class="project-actions">
+      {% if project.demo_url %}<a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener"><span>Ouvrir la démo ↗</span></a>{% endif %}
+      {% if project.repo_url %}<a class="btn {% if project.demo_url %}btn-outline{% else %}btn-primary{% endif %}" href="{{ project.repo_url }}" target="_blank" rel="noopener"><span>Voir le code ↗</span></a>{% endif %}
+    </div>
+  </header>
+
+  <div class="project-media">
+    {% if project.image %}
+      <img src="{{ project.image }}" alt="Aperçu du projet {{ project.title }}">
+    {% else %}
+      <div class="placeholder placeholder-tech" aria-hidden="true"><span>{{ project.tags[0] if project.tags else (project.title | initials) }}</span></div>
+    {% endif %}
+  </div>
+
+  <div class="project-grid">
+    <div class="project-text">
+      <h2>À propos du projet</h2>
+      {% set paras = project.description | paragraphs %}
+      {% if paras %}
+        {% for para in paras %}<p>{{ para }}</p>{% endfor %}
+      {% else %}
+        <p class="muted">{{ project.summary or "Description à venir." }}</p>
+      {% endif %}
+    </div>
+    <aside class="project-side">
+      {% if project.tags %}
+      <div class="side-block">
+        <h3>Technologies</h3>
+        <ul class="tags">{% for t in project.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      <div class="side-block">
+        <h3>Liens</h3>
+        <ul class="side-links">
+          {% if project.repo_url %}<li><a href="{{ project.repo_url }}" target="_blank" rel="noopener">Dépôt GitHub ↗</a></li>{% endif %}
+          {% if project.demo_url %}<li><a href="{{ project.demo_url }}" target="_blank" rel="noopener">Démo en ligne ↗</a></li>{% endif %}
+          {% if not project.repo_url and not project.demo_url %}<li class="muted">Aucun lien public</li>{% endif %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="project-nav" aria-label="Autres projets">
+    {% if prev %}
+    <a class="pn pn-prev" href="/projets/{{ prev.id | urlencode }}"><small>← Précédent</small><span>{{ prev.title }}</span></a>
+    {% else %}<span></span>{% endif %}
+    {% if next %}
+    <a class="pn pn-next" href="/projets/{{ next.id | urlencode }}"><small>Suivant →</small><span>{{ next.title }}</span></a>
+    {% endif %}
+  </nav>
+</article>
+{% endblock %}

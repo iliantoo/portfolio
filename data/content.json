@@ -1,0 +1,182 @@
+{
+  "profile": {
+    "name": "Ilian TOUAZI",
+    "title": "Étudiant B2 · Intelligence Artificielle & Data",
+    "school": "Ynov Campus Lyon",
+    "location": "Lyon, France",
+    "tagline": "Je fais parler les données et je construis le web qui les montre.",
+    "about": "Étudiant en deuxième année du Bachelor Informatique à Ynov Campus Lyon, spécialité Intelligence Artificielle & Data.\n\nJe travaille entre deux mondes : la donnée — nettoyage, modélisation, prédiction — et le développement web, avec des serveurs en Go et des interfaces en JavaScript, TypeScript et React.\n\nJ'aime les projets concrets : prédire le vainqueur d'une Coupe du monde, livrer le site d'une vraie entreprise ou monter une plateforme complète avec base PostgreSQL.",
+    "avatar": null,
+    "email": "",
+    "github": "https://github.com/iliantoo",
+    "linkedin": ""
+  },
+  "projects": [
+    {
+      "id": "coupe-du-monde-2030",
+      "title": "Qui va gagner la Coupe du monde 2030 ?",
+      "summary": "Modèle de machine learning qui prédit l'issue des matchs internationaux, puis simule toute la Coupe du monde 2030.",
+      "description": "Projet Ynov B2 réalisé avec Noé Leone. À partir des résultats des matchs internationaux depuis 1872 (jeu de données CC0), le modèle prédit si une équipe gagne son match. Le tournoi complet est ensuite simulé. Les données brutes sont figées et versionnées pour que les résultats soient reproductibles.",
+      "tags": [
+        "Python",
+        "Jupyter",
+        "Machine Learning",
+        "Data"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/iliantoo/yboost_data_Noe_ilian",
+      "demo_url": "",
+      "year": "2026",
+      "featured": true
+    },
+    {
+      "id": "cs2-lineups",
+      "title": "CS2 Lineups",
+      "summary": "Plateforme web pour apprendre et maîtriser les lineups de grenades sur Counter-Strike 2.",
+      "description": "Application complète : backend en Go, base PostgreSQL et front en HTML/CSS/JavaScript, prête au déploiement.",
+      "tags": [
+        "Go",
+        "PostgreSQL",
+        "JavaScript",
+        "HTML/CSS"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/iliantoo/readmii",
+      "demo_url": "",
+      "year": "2026",
+      "featured": true
+    },
+    {
+      "id": "groupie-tracker-headphones",
+      "title": "Groupie Tracker — Headphones",
+      "summary": "Plateforme de jeux musicaux multijoueurs en temps réel : Blind Test et Petit Bac, dans des salons partagés.",
+      "description": "Projet d'équipe Ynov : serveur Go, base SQLite, WebSocket pour le temps réel et API Spotify pour le Blind Test.\n\nMa part : le Petit Bac de bout en bout — logique de jeu côté serveur, interface, validation collective des réponses et CRUD des catégories personnalisées.",
+      "tags": [
+        "Go",
+        "WebSocket",
+        "SQLite",
+        "JavaScript"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/Lyon-Ynov-Campus/groupie-tracker-headphones",
+      "demo_url": "",
+      "year": "2025",
+      "featured": true
+    },
+    {
+      "id": "bilanis-proprete",
+      "title": "Bilanis Propreté",
+      "summary": "Site vitrine d'une entreprise de nettoyage professionnel à Villeurbanne et Lyon.",
+      "description": "Site vitrine réalisé pour un vrai client, servi par un petit serveur Go.",
+      "tags": [
+        "Go",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/iliantoo/site_web_bilanis_propret-",
+      "demo_url": "",
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "kora-landing",
+      "title": "Kora — Landing page",
+      "summary": "Page d'atterrissage pour l'application Kora.",
+      "description": "",
+      "tags": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/iliantoo/Kora_app_landingpage",
+      "demo_url": "",
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "tp1-react",
+      "title": "TP React + TypeScript",
+      "summary": "Application React typée, construite avec Vite.",
+      "description": "",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Vite"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/iliantoo/tp1_react",
+      "demo_url": "",
+      "year": "2026",
+      "featured": false
+    },
+    {
+      "id": "puissance-4",
+      "title": "Puissance 4",
+      "summary": "Le Puissance 4 jouable à deux dans le navigateur, avec un serveur en Go.",
+      "description": "Choix des pseudos et de la taille de grille (6×7, 6×9, 7×8), plateau rendu par le serveur, gestion des tours et détection automatique de la victoire ou du match nul.",
+      "tags": [
+        "Go",
+        "HTML",
+        "CSS"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/iliantoo/Power_4",
+      "demo_url": "",
+      "year": "2025",
+      "featured": false
+    },
+    {
+      "id": "tri-a-bulle",
+      "title": "Tri à bulles",
+      "summary": "Implémentation de l'algorithme de tri à bulles en Go.",
+      "description": "",
+      "tags": [
+        "Go",
+        "Algorithmique"
+      ],
+      "image": null,
+      "repo_url": "https://github.com/iliantoo/tri_a_bulle",
+      "demo_url": "",
+      "year": "2025",
+      "featured": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "Data & IA",
+      "items": [
+        "Python",
+        "Jupyter",
+        "Machine Learning"
+      ]
+    },
+    {
+      "name": "Back-end",
+      "items": [
+        "Go",
+        "PostgreSQL",
+        "Rust"
+      ]
+    },
+    {
+      "name": "Front-end",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "HTML / CSS"
+      ]
+    },
+    {
+      "name": "Outils",
+      "items": [
+        "Git",
+        "GitHub",
+        "Vite"
+      ]
+    }
+  ]
+}

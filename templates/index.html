@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+{% set first = profile.name | words %}
+
+<!-- ═════════ MENU PRINCIPAL ═════════ -->
+<section id="menu" class="screen screen-menu is-active" aria-label="Menu principal">
+  <h1 class="name-tag">
+    <span>{{ first[0] if first else profile.name }}'s</span>
+    <span>portfolio</span>
+  </h1>
+  <p class="menu-sub">{{ profile.title }}<br>{{ profile.school }}</p>
+
+  <nav class="p3-menu" aria-label="Navigation principale">
+    {% set items = [
+      ("projets", "PROJETS", 92, -4, 6, 10),
+      ("a-propos", "À PROPOS", 76, -9, -5, 34),
+      ("competences", "COMPÉTENCES", 64, -5, 4, -6),
+      ("contact", "CONTACT", 84, -7, -5, 22),
+    ] %}
+    {% for id, label, fs, sk, sky, off in items %}
+    <a class="p3-row{% if loop.first %} active{% endif %}" href="#{{ id }}" data-go="{{ id }}"
+       style="--fs:{{ fs }};--sk:{{ sk }}deg;--sky:{{ sky }}deg;--off:{{ off }}px;--len:{{ label | length }};--i:{{ loop.index0 }}">
+      <span class="p3-glow"></span>
+      <span class="p3-skew">
+        <span class="p3-shadow"></span>
+        <span class="p3-hl"></span>
+        <span class="p3-label">
+          <span class="p3-dark">{{ label }}</span>
+          <span class="p3-bright" aria-hidden="true">{{ label }}</span>
+        </span>
+      </span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="hints">
+    <span><kbd>↑↓</kbd> CHOISIR</span>
+    <span><kbd>↵</kbd> OUVRIR</span>
+  </div>
+</section>
+
+<!-- ═════════ PROJETS ═════════ -->
+<section id="projets" class="screen screen-projects" aria-label="Projets">
+  <header class="screen-title"><span class="st-num">01</span><h2>PROJETS</h2><span class="st-count">{{ projects | length }} DOSSIERS</span></header>
+
+  {% if projects %}
+  <ol class="links" role="listbox" aria-label="Choisir un projet">
+    {% for p in projects %}
+    {% set playable = p.id in launchable %}
+    <li style="--i:{{ loop.index0 }}">
+      <a class="link-bar{% if loop.first %} active{% endif %}" role="option"
+         href="{% if playable %}/jouer/{{ p.id | urlencode }}{% else %}/projets/{{ p.id | urlencode }}{% endif %}"
+         data-index="{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}">
+        <span class="lb-rank"><small>RANG</small>{{ loop.index }}</span>
+        <span class="lb-body">
+          <strong>{{ p.title }}</strong>
+          <small>{{ p.tags[:3] | join(" · ") }}{% if p.year %} — {{ p.year }}{% endif %}</small>
+        </span>
+        {% if playable %}<span class="lb-play">▶ JOUABLE</span>{% elif p.featured %}<span class="lb-star">★</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <div class="dossiers">
+    {% for p in projects %}
+    {% set playable = p.id in launchable %}
+    <article class="dossier{% if loop.first %} active{% endif %}" data-index="{{ loop.index0 }}" aria-live="polite">
+      <div class="do-top">
+        <span class="do-num">{{ loop.index | pad2 }}</span>
+        <span class="do-meta">{% if p.year %}{{ p.year }}{% endif %}{% if p.featured %} · À LA UNE{% endif %}</span>
+      </div>
+      <h3 class="do-title">{{ p.title }}</h3>
+      {% if p.summary %}<p class="do-summary">{{ p.summary }}</p>{% endif %}
+      {% set paras = p.description | paragraphs %}
+      {% if paras %}<div class="do-desc">{% for para in paras %}<p>{{ para }}</p>{% endfor %}</div>{% endif %}
+      {% if p.tags %}
+      <ul class="do-tags" aria-label="Technologies">{% for t in p.tags %}<li style="--i:{{ loop.index0 }}">{{ t }}</li>{% endfor %}</ul>
+      {% endif %}
+      <div class="do-actions">
+        {% if playable %}
+          <a class="btn-p3 btn-red" href="/jouer/{{ p.id | urlencode }}"><span>▶ LANCER</span></a>
+        {% elif p.demo_url %}
+          <a class="btn-p3 btn-red" href="{{ p.demo_url }}" target="_blank" rel="noopener"><span>DÉMO ↗</span></a>
+        {% endif %}
+        <a class="btn-p3" href="/projets/{{ p.id | urlencode }}"><span>FICHE</span></a>
+        {% if p.repo_url %}<a class="btn-p3 btn-ghost" href="{{ p.repo_url }}" target="_blank" rel="noopener"><span>CODE ↗</span></a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Les projets arrivent bientôt.</p>
+  {% endif %}
+
+  <div class="hints">
+    <span><kbd>↑↓</kbd> CHOISIR</span>
+    <span><kbd>↵</kbd> LANCER / OUVRIR</span>
+    <span><kbd>ÉCHAP</kbd> RETOUR</span>
+  </div>
+  <a class="back" href="#menu" data-go="menu">◀ RETOUR</a>
+</section>
+
+<!-- ═════════ À PROPOS ═════════ -->
+<section id="a-propos" class="screen screen-about" aria-label="À propos">
+  <header class="screen-title"><span class="st-num">02</span><h2>À PROPOS</h2></header>
+
+  <div class="about">
+    <figure class="id-card">
+      <div class="id-photo">
+        {% if profile.avatar %}
+          <img src="{{ profile.avatar }}" alt="Portrait de {{ profile.name }}">
+        {% else %}
+          <span aria-hidden="true">{{ profile.name | initials }}</span>
+        {% endif %}
+      </div>
+      <figcaption>
+        <strong>{{ profile.name }}</strong>
+        <span>{{ profile.title }}</span>
+        <span>{{ profile.school }}{% if profile.location %} · {{ profile.location }}{% endif %}</span>
+      </figcaption>
+    </figure>
+
+    <div class="dialog">
+      <span class="dialog-name">{{ first[0] if first else profile.name }}</span>
+      <div class="dialog-body">
+        {% if profile.tagline %}<p class="dialog-lead">« {{ profile.tagline }} »</p>{% endif %}
+        {% for para in profile.about | paragraphs %}<p>{{ para }}</p>{% endfor %}
+      </div>
+      <span class="dialog-next" aria-hidden="true">▼</span>
+    </div>
+  </div>
+
+  <div class="hints"><span><kbd>ÉCHAP</kbd> RETOUR</span></div>
+  <a class="back" href="#menu" data-go="menu">◀ RETOUR</a>
+</section>
+
+<!-- ═════════ COMPÉTENCES ═════════ -->
+<section id="competences" class="screen screen-skills" aria-label="Compétences">
+  <header class="screen-title"><span class="st-num">03</span><h2>COMPÉTENCES</h2></header>
+
+  <div class="stats">
+    {% for g in skills %}
+    <div class="stat" style="--i:{{ loop.index0 }}">
+      <div class="stat-head">
+        <span class="stat-rank">{{ ["I","II","III","IV","V","VI","VII","VIII","IX","X"][loop.index0 % 10] }}</span>
+        <h3>{{ g.name }}</h3>
+      </div>
+      <div class="stat-bar"><span></span></div>
+      <ul>{% for s in g["items"] %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="hints"><span><kbd>ÉCHAP</kbd> RETOUR</span></div>
+  <a class="back" href="#menu" data-go="menu">◀ RETOUR</a>
+</section>
+
+<!-- ═════════ CONTACT ═════════ -->
+<section id="contact" class="screen screen-contact" aria-label="Contact">
+  <header class="screen-title"><span class="st-num">04</span><h2>CONTACT</h2></header>
+  <p class="contact-lead">Un stage, une alternance ou un projet&nbsp;? Écris-moi.</p>
+
+  <ul class="contact-list">
+    {% if profile.email %}<li style="--i:0"><a href="mailto:{{ profile.email }}"><small>EMAIL</small><span>{{ profile.email }}</span></a></li>{% endif %}
+    {% if profile.github %}<li style="--i:1"><a href="{{ profile.github }}" target="_blank" rel="noopener"><small>GITHUB</small><span>{{ profile.github | replace("https://", "") }}</span></a></li>{% endif %}
+    {% if profile.linkedin %}<li style="--i:2"><a href="{{ profile.linkedin }}" target="_blank" rel="noopener"><small>LINKEDIN</small><span>LinkedIn ↗</span></a></li>{% endif %}
+  </ul>
+
+  <div class="hints"><span><kbd>ÉCHAP</kbd> RETOUR</span></div>
+  <a class="back" href="#menu" data-go="menu">◀ RETOUR</a>
+</section>
+{% endblock %}

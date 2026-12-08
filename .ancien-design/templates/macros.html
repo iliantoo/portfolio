@@ -1,0 +1,9 @@
+{% macro heading(num, label, title) %}
+<header class="sec-head">
+  <span class="sec-num" aria-hidden="true">{{ num }}</span>
+  <div>
+    <p class="sec-label">{{ label }}</p>
+    <h2>{{ title }}</h2>
+  </div>
+</header>
+{% endmacro %}
